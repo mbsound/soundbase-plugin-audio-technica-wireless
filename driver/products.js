@@ -47,7 +47,8 @@ const ROLE = X('channelRole');
 const onReceiver = (node) => ({ ...node, visibleWhen: { bind: ROLE, notEquals: 'Backup' } });
 const onBackup = (node) => ({ ...node, visibleWhen: { bind: ROLE, equals: 'Backup' } });
 // the place in a group a channel is tuned to; empty, and so not drawn, off the group plan and on a backup channel
-const GROUP_CELL = text('groupChannelCell', 'Group / Channel', { visibleWhen: { bind: X('groupChannelCell'), notEquals: '' } });
+// shown only while the channel sits on a place in a group
+const GROUP_CELL = text('groupChannelCell', 'Group / Channel', { visibleWhen: { bind: X('tuning'), equals: 'Group' } });
 const uhf = (channels, rfMax, family, cells) => ({
   family,
   capabilities: { meters: true, name: true, frequency: true, identify: true },

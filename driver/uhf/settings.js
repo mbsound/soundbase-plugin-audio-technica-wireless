@@ -239,6 +239,8 @@ export function reportExtras(onState, status) {
   onState(X('backupForCell'), per(status, (c) => (isBackup(c) ? `For CH ${c.backupFor}` : '')));
   onState(X('backupStateCell'), per(status, (c) => (!isBackup(c) ? '' : !c.available ? 'N/A' : c.backupOn == null ? '' : OFF_ON[c.backupOn])));
   // the place in a group a receiver channel is tuned to, as "01 / 05"; empty when it is tuned to a frequency that is not one
+  // how a receiver channel is tuned: to a place in a group, or to a frequency of its own
+  onState(X('tuning'), per(status, (c) => (isBackup(c) ? '' : c.group && c.channel && f.groups?.[c.group - 1] ? 'Group' : 'Manual')));
   onState(X('groupChannelCell'), per(status, (c) => (isBackup(c) || !c.group || !c.channel || !f.groups?.[c.group - 1] ? '' : `${f.groups[c.group - 1]} / ${String(c.channel).padStart(2, '0')}`)));
   onState(X('txSummary'), per(status, (c) => {
     if (isBackup(c)) return '';

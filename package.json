@@ -1,6 +1,6 @@
 {
   "name": "soundbase-plugin-audio-technica-wireless",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Audio-Technica Wireless: SoundBase plugin for Audio-Technica networked wireless systems (5000 Series, 3000 Series, 3000 Digital, D50 Series, System 20 PRO, Engineered Sound Wireless, 3000 IEM).",
   "author": {
     "name": "Matt Bell",

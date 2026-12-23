@@ -103,6 +103,10 @@ test('receiver meters arrive as notifications', async () => {
     assert.equal(meters[X('interferenceLamp')].channels[1], 0);
     assert.equal(typeof meters[X('mixAfBar')], 'number');
     // a quality of 6 marks interference
+    s.fake.muted = true; // the moving meters stop, so this line is the last word
+    await wait(250);
+    s.fake.muted = false;
+    s.fake.levelNotification = false;
     s.fake.notify('leveld2', '0,1,1,1,5,5,3,6,0,0,0,0,0');
     await wait(100);
     family.reportMeterExtras((key, value) => (meters[key] = value), s.unit.status);

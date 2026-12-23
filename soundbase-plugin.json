@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "audio-technica",
   "name": "Audio-Technica Wireless",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "repository": "https://github.com/mbsound/soundbase-plugin-audio-technica-wireless",
   "platforms": [
@@ -164,8 +164,8 @@
             "label": "Group / Channel",
             "format": "text",
             "visibleWhen": {
-              "bind": "x.audio-technica.groupChannelCell",
-              "notEquals": ""
+              "bind": "x.audio-technica.tuning",
+              "equals": "Group"
             }
           },
           {
@@ -471,8 +471,8 @@
             "label": "Group / Channel",
             "format": "text",
             "visibleWhen": {
-              "bind": "x.audio-technica.groupChannelCell",
-              "notEquals": ""
+              "bind": "x.audio-technica.tuning",
+              "equals": "Group"
             }
           },
           {
@@ -778,8 +778,8 @@
             "label": "Group / Channel",
             "format": "text",
             "visibleWhen": {
-              "bind": "x.audio-technica.groupChannelCell",
-              "notEquals": ""
+              "bind": "x.audio-technica.tuning",
+              "equals": "Group"
             }
           },
           {
@@ -6201,6 +6201,11 @@
       "key": "x.audio-technica.system20Id",
       "scope": "device",
       "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.tuning",
+      "scope": "channel",
+      "op": "merge"
     },
     {
       "key": "x.audio-technica.txBattery",
