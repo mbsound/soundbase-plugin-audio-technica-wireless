@@ -1,0 +1,8 @@
+{
+  "ATW-T3205": {
+    "DF2": { "minKhz": 470125, "maxKhz": 607875, "stepKhz": 25 },
+    "DF2J": { "minKhz": 470150, "maxKhz": 607875, "stepKhz": 25 },
+    "EG2": { "minKhz": 580000, "maxKhz": 713850, "stepKhz": 25 },
+    "EG2J": { "minKhz": 580000, "maxKhz": 713850, "stepKhz": 25 }
+  }
+}

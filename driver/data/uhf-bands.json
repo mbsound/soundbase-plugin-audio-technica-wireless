@@ -1,0 +1,839 @@
+{
+ "ATW-R5220": {
+  "DF1": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     470125,
+     607875
+    ],
+    [
+     657100,
+     662900
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+   ],
+   "txPowerMw": [
+    2,
+    10,
+    50
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": true,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "DG1": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     470125,
+     699875
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+   ],
+   "txPowerMw": [
+    2,
+    10,
+    50
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": true,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "DG1J": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     470125,
+     699875
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+   ],
+   "txPowerMw": [
+    2,
+    10
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": true,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "GH1": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     700125,
+     819875
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+   ],
+   "txPowerMw": [
+    2,
+    10,
+    50
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": true,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  }
+ },
+ "ATW-DR3120": {
+  "HH1": {
+   "stepKhz": 125,
+   "rangesKhz": [
+    [
+     806125,
+     809750
+    ]
+   ],
+   "groups": [
+    "BA",
+    "BB",
+    "BC",
+    "BD",
+    "BE",
+    "BF",
+    "BG",
+    "BH",
+    "BI",
+    "BJ",
+    "BK",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+   ],
+   "txPowerMw": [
+    2,
+    10
+   ],
+   "rfBars": 12,
+   "outputLevel": {
+    "minDb": -12,
+    "stepDb": 1,
+    "maxIndex": 32
+   },
+   "dante": true,
+   "squelch": false,
+   "encryption": true,
+   "rfMode": true,
+   "backupFrequency": false,
+   "userAccess": false,
+   "mixOut": true,
+   "outputType": true,
+   "versions": [
+    "firmware",
+    "mcu",
+    "dsp",
+    "fpga"
+   ]
+  },
+  "DE2": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     470125,
+     529975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    2,
+    10,
+    20
+   ],
+   "rfBars": 12,
+   "outputLevel": {
+    "minDb": -12,
+    "stepDb": 1,
+    "maxIndex": 32
+   },
+   "dante": true,
+   "squelch": false,
+   "encryption": true,
+   "rfMode": true,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": true,
+   "outputType": true,
+   "versions": [
+    "firmware",
+    "mcu",
+    "dsp",
+    "fpga"
+   ]
+  },
+  "FF1": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     606000,
+     665975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    2,
+    10,
+    20
+   ],
+   "rfBars": 12,
+   "outputLevel": {
+    "minDb": -12,
+    "stepDb": 1,
+    "maxIndex": 32
+   },
+   "dante": true,
+   "squelch": false,
+   "encryption": true,
+   "rfMode": true,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": true,
+   "outputType": true,
+   "versions": [
+    "firmware",
+    "mcu",
+    "dsp",
+    "fpga"
+   ]
+  },
+  "DE2E": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     470125,
+     529975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    2,
+    10,
+    20
+   ],
+   "rfBars": 12,
+   "outputLevel": {
+    "minDb": -12,
+    "stepDb": 1,
+    "maxIndex": 32
+   },
+   "dante": true,
+   "squelch": false,
+   "encryption": true,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": true,
+   "outputType": true,
+   "versions": [
+    "firmware",
+    "mcu",
+    "dsp",
+    "fpga"
+   ]
+  },
+  "EE1E": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     530000,
+     589975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    2,
+    10,
+    20
+   ],
+   "rfBars": 12,
+   "outputLevel": {
+    "minDb": -12,
+    "stepDb": 1,
+    "maxIndex": 32
+   },
+   "dante": true,
+   "squelch": false,
+   "encryption": true,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": true,
+   "outputType": true,
+   "versions": [
+    "firmware",
+    "mcu",
+    "dsp",
+    "fpga"
+   ]
+  },
+  "FF1E": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     606000,
+     665975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    2,
+    10,
+    20
+   ],
+   "rfBars": 12,
+   "outputLevel": {
+    "minDb": -12,
+    "stepDb": 1,
+    "maxIndex": 32
+   },
+   "dante": true,
+   "squelch": false,
+   "encryption": true,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": true,
+   "outputType": true,
+   "versions": [
+    "firmware",
+    "mcu",
+    "dsp",
+    "fpga"
+   ]
+  }
+ },
+ "ATW-R3210N": {
+  "DE2": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     470125,
+     529975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    10,
+    30
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": false,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "DE2C": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     470125,
+     529975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    10,
+    30
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": false,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "EE1": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     530000,
+     589975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    10,
+    30
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": false,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "EF1": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     590000,
+     649975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    10,
+    30
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": false,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "EF1C": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     590000,
+     649975
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    10,
+    30
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": false,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "FG1": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     650000,
+     699875
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    10,
+    30
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": false,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "FG1C": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     650000,
+     699875
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    10,
+    30
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": false,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  },
+  "GG1": {
+   "stepKhz": 25,
+   "rangesKhz": [
+    [
+     727100,
+     786900
+    ]
+   ],
+   "groups": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "U1",
+    "U2"
+   ],
+   "txPowerMw": [
+    10,
+    30
+   ],
+   "rfBars": 13,
+   "outputLevel": {
+    "minDb": -60,
+    "stepDb": 2,
+    "maxIndex": 30
+   },
+   "dante": false,
+   "squelch": true,
+   "encryption": false,
+   "rfMode": false,
+   "backupFrequency": true,
+   "userAccess": true,
+   "mixOut": false,
+   "outputType": false,
+   "versions": [
+    "firmware",
+    "mcu"
+   ]
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "soundbase-plugin-audio-technica-wireless",
+  "version": "0.1.0",
+  "description": "Audio-Technica Wireless: SoundBase plugin for Audio-Technica networked wireless systems (5000 Series, 3000 Series, 3000 Digital, D50 Series, System 20 PRO, Engineered Sound Wireless, 3000 IEM).",
+  "author": {
+    "name": "Matt Bell",
+    "email": "matt@mbsound.org"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mbsound/soundbase-plugin-audio-technica-wireless.git"
+  },
+  "homepage": "https://github.com/mbsound/soundbase-plugin-audio-technica-wireless#readme",
+  "bugs": {
+    "url": "https://github.com/mbsound/soundbase-plugin-audio-technica-wireless/issues"
+  },
+  "type": "module",
+  "main": "main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node main.js",
+    "test": "node scripts/sync-state-keys.mjs --check && node --test __tests__/*.test.js",
+    "doctor": "node scripts/doctor.mjs",
+    "manifest": "node scripts/validate-manifest.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "bump": "node scripts/bump-version.mjs",
+    "pack:release": "node scripts/pack-release.mjs",
+    "state-keys": "node scripts/sync-state-keys.mjs",
+    "build:manifest": "node scripts/build-manifest.mjs"
+  },
+  "dependencies": {
+    "@soundbase/plugin-contract": "^0.15.0",
+    "@soundbase/plugin-shell": "^0.15.0"
+  },
+  "soundbase": {
+    "template": {
+      "name": "soundbase-plugin-template",
+      "version": "1.0.22"
+    },
+    "generatedFrom": "5491de8d0a287400efec189699d769222975cec4"
+  }
+}

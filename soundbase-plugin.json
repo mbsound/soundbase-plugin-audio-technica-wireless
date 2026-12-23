@@ -1,0 +1,6386 @@
+{
+  "manifestVersion": 1,
+  "id": "audio-technica",
+  "name": "Audio-Technica Wireless",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": "https://github.com/mbsound/soundbase-plugin-audio-technica-wireless",
+  "platforms": [
+    "darwin-arm64",
+    "darwin-x64",
+    "win32-x64"
+  ],
+  "maintainers": [
+    {
+      "name": "Matt Bell",
+      "email": "matt@mbsound.org"
+    }
+  ],
+  "contract": {
+    "core": "1.6",
+    "modules": {
+      "ChannelMonitoring": "1.3",
+      "PropertyControl": "1.1"
+    }
+  },
+  "runtime": {
+    "type": "node",
+    "entrypoint": "main.js"
+  },
+  "deployment": [
+    "managed"
+  ],
+  "template": {
+    "name": "soundbase-plugin-template",
+    "version": "1.0.22"
+  },
+  "products": [
+    {
+      "deviceTypeId": "plugin:audio-technica/r5220",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "r5220",
+        "name": "ATW-R5220",
+        "displayName": "ATW-R5220"
+      },
+      "family": {
+        "id": "5000-series",
+        "name": "5000 Series"
+      },
+      "capabilities": {
+        "meters": true,
+        "name": true,
+        "frequency": true,
+        "identify": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 4
+      },
+      "channelName": {
+        "maxLength": 8
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBarA",
+            "metric": "RF_LEVEL",
+            "label": "RF A",
+            "scale": {
+              "min": 0,
+              "max": 13,
+              "steps": 13
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.antennaA",
+            "metric": "DIVERSITY",
+            "label": "Antenna A In Use",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBarB",
+            "metric": "RF_LEVEL",
+            "label": "RF B",
+            "scale": {
+              "min": 0,
+              "max": 13,
+              "steps": 13
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.antennaB",
+            "metric": "DIVERSITY",
+            "label": "Antenna B In Use",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 16,
+              "steps": 16
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.muteLamp",
+            "on": 1,
+            "label": "Mute",
+            "tone": "destructive",
+            "region": "primary",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.groupChannelCell",
+            "label": "Group / Channel",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.groupChannelCell",
+              "notEquals": ""
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txPowerText",
+            "label": "Transmitter RF Power",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txGainCell",
+            "label": "Transmitter Gain",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.squelchCell",
+            "label": "Squelch (dBm)",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.outputCell",
+            "label": "Output Level (dB)",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "x.audio-technica.batteryGauge",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "text",
+            "text": "BACKUP FREQUENCY",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "equals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.backupForCell",
+            "label": "Backup Frequency For",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "equals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.backupStateCell",
+            "label": "Backup Frequency",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "equals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "Transmitter",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryText",
+            "label": "Battery",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.antenna",
+            "label": "Antenna",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.group",
+            "label": "Group",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txLock",
+            "label": "Transmitter Lock",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txHpf",
+            "label": "Transmitter High-Pass Filter",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.band",
+            "label": "Band",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/r3210n",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "r3210n",
+        "name": "ATW-R3210N",
+        "displayName": "ATW-R3210N"
+      },
+      "family": {
+        "id": "3000-series",
+        "name": "3000 Series"
+      },
+      "capabilities": {
+        "meters": true,
+        "name": true,
+        "frequency": true,
+        "identify": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 2
+      },
+      "channelName": {
+        "maxLength": 8
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBarA",
+            "metric": "RF_LEVEL",
+            "label": "RF A",
+            "scale": {
+              "min": 0,
+              "max": 13,
+              "steps": 13
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.antennaA",
+            "metric": "DIVERSITY",
+            "label": "Antenna A In Use",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBarB",
+            "metric": "RF_LEVEL",
+            "label": "RF B",
+            "scale": {
+              "min": 0,
+              "max": 13,
+              "steps": 13
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.antennaB",
+            "metric": "DIVERSITY",
+            "label": "Antenna B In Use",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 16,
+              "steps": 16
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.muteLamp",
+            "on": 1,
+            "label": "Mute",
+            "tone": "destructive",
+            "region": "primary",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.groupChannelCell",
+            "label": "Group / Channel",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.groupChannelCell",
+              "notEquals": ""
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txPowerText",
+            "label": "Transmitter RF Power",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txGainCell",
+            "label": "Transmitter Gain",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.squelchCell",
+            "label": "Squelch (dBm)",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.outputCell",
+            "label": "Output Level (dB)",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "x.audio-technica.batteryGauge",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "text",
+            "text": "BACKUP FREQUENCY",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "equals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.backupForCell",
+            "label": "Backup Frequency For",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "equals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.backupStateCell",
+            "label": "Backup Frequency",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "equals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "Transmitter",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryText",
+            "label": "Battery",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.antenna",
+            "label": "Antenna",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.group",
+            "label": "Group",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txLock",
+            "label": "Transmitter Lock",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txHpf",
+            "label": "Transmitter High-Pass Filter",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.band",
+            "label": "Band",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/dr3120",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "dr3120",
+        "name": "ATW-DR3120",
+        "displayName": "ATW-DR3120"
+      },
+      "family": {
+        "id": "3000-digital",
+        "name": "3000 Digital"
+      },
+      "capabilities": {
+        "meters": true,
+        "name": true,
+        "frequency": true,
+        "identify": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 4
+      },
+      "channelName": {
+        "maxLength": 8
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBarA",
+            "metric": "RF_LEVEL",
+            "label": "RF A",
+            "scale": {
+              "min": 0,
+              "max": 12,
+              "steps": 12
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.antennaA",
+            "metric": "DIVERSITY",
+            "label": "Antenna A In Use",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBarB",
+            "metric": "RF_LEVEL",
+            "label": "RF B",
+            "scale": {
+              "min": 0,
+              "max": 12,
+              "steps": 12
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.antennaB",
+            "metric": "DIVERSITY",
+            "label": "Antenna B In Use",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 16,
+              "steps": 16
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.muteLamp",
+            "on": 1,
+            "label": "Mute",
+            "tone": "destructive",
+            "region": "primary",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.groupChannelCell",
+            "label": "Group / Channel",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.groupChannelCell",
+              "notEquals": ""
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txPowerText",
+            "label": "Transmitter RF Power",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txGainCell",
+            "label": "Transmitter Gain",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.outputCell",
+            "label": "Output Level (dB)",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.encryption",
+            "label": "Encryption",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "x.audio-technica.batteryGauge",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "text",
+            "text": "BACKUP FREQUENCY",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "equals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.backupForCell",
+            "label": "Backup Frequency For",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "equals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.backupStateCell",
+            "label": "Backup Frequency",
+            "format": "text",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "equals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "Transmitter",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryText",
+            "label": "Battery",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.antenna",
+            "label": "Antenna",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.group",
+            "label": "Group",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txLock",
+            "label": "Transmitter Lock",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txHpf",
+            "label": "Transmitter High-Pass Filter",
+            "format": "text",
+            "region": "detail",
+            "visibleWhen": {
+              "bind": "x.audio-technica.channelRole",
+              "notEquals": "Backup"
+            }
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.band",
+            "label": "Band",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/t3205",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "t3205",
+        "name": "ATW-T3205",
+        "displayName": "ATW-T3205"
+      },
+      "family": {
+        "id": "3000-iem",
+        "name": "3000 Series In-Ear Monitor"
+      },
+      "capabilities": {
+        "meters": true,
+        "name": true,
+        "frequency": true,
+        "identify": true
+      },
+      "traits": {
+        "isTransmitter": true,
+        "isIem": true,
+        "isRackDevice": true,
+        "channelCount": 1
+      },
+      "channelName": {
+        "maxLength": 8
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBarLeft",
+            "metric": "AUDIO_LEVEL",
+            "label": "L",
+            "scale": {
+              "min": 0,
+              "max": 16,
+              "steps": 16
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBarRight",
+            "metric": "AUDIO_LEVEL_RIGHT",
+            "label": "R",
+            "scale": {
+              "min": 0,
+              "max": 16,
+              "steps": 16
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rfOffLamp",
+            "on": 1,
+            "label": "RF Off",
+            "tone": "destructive",
+            "region": "primary"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.rfPowerText",
+            "label": "RF Power",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.rfModeText",
+            "label": "RF Mode",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.groupChannel",
+            "label": "Group / Channel",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.sensitivity",
+            "label": "Input Sensitivity",
+            "format": "number",
+            "unit": "dB"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "RF",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.band",
+            "label": "Band",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.rfMode",
+            "label": "RF Mode",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.panelLock",
+            "label": "Panel Lock",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/dr3240dan",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "dr3240dan",
+        "name": "ATW-DR3240DAN",
+        "displayName": "ATW-DR3240DAN"
+      },
+      "family": {
+        "id": "d50",
+        "name": "D50 Series"
+      },
+      "capabilities": {
+        "meters": true,
+        "name": true,
+        "frequency": true,
+        "battery": true,
+        "identify": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 4
+      },
+      "channelName": {
+        "maxLength": 8
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBar",
+            "metric": "RF_LEVEL",
+            "label": "RF A",
+            "scale": {
+              "min": 0,
+              "max": 7,
+              "steps": 7
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBarB",
+            "metric": "RF_LEVEL",
+            "label": "RF B",
+            "scale": {
+              "min": 0,
+              "max": 7,
+              "steps": 7
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.qualityBar",
+            "metric": "QUALITY",
+            "label": "Q",
+            "scale": {
+              "min": 0,
+              "max": 5,
+              "steps": 5
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.muteLamp",
+            "on": 1,
+            "label": "Mute",
+            "tone": "destructive",
+            "region": "primary"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txModelCell",
+            "label": "Transmitter",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryLifeCell",
+            "label": "Battery Life (h:mm)",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.groupChannel",
+            "label": "Group / Channel",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "Transmitter",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.qualityText",
+            "label": "Link Quality",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryLife",
+            "label": "Battery Life",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryText",
+            "label": "Battery",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.encryption",
+            "label": "Encryption",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.statusLed",
+            "label": "Channel LED",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txRfPower",
+            "label": "Transmitter RF Power",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txGain",
+            "label": "Transmitter Gain",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.band",
+            "label": "Band",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.diversity",
+            "label": "Diversity",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/dr3240lk",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "dr3240lk",
+        "name": "ATW-DR3240LK",
+        "displayName": "ATW-DR3240LK"
+      },
+      "family": {
+        "id": "d50",
+        "name": "D50 Series"
+      },
+      "capabilities": {
+        "meters": true,
+        "name": true,
+        "frequency": true,
+        "battery": true,
+        "identify": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 4
+      },
+      "channelName": {
+        "maxLength": 8
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBar",
+            "metric": "RF_LEVEL",
+            "label": "RF A",
+            "scale": {
+              "min": 0,
+              "max": 7,
+              "steps": 7
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBarB",
+            "metric": "RF_LEVEL",
+            "label": "RF B",
+            "scale": {
+              "min": 0,
+              "max": 7,
+              "steps": 7
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.qualityBar",
+            "metric": "QUALITY",
+            "label": "Q",
+            "scale": {
+              "min": 0,
+              "max": 5,
+              "steps": 5
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.muteLamp",
+            "on": 1,
+            "label": "Mute",
+            "tone": "destructive",
+            "region": "primary"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txModelCell",
+            "label": "Transmitter",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryLifeCell",
+            "label": "Battery Life (h:mm)",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.groupChannel",
+            "label": "Group / Channel",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "Transmitter",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.qualityText",
+            "label": "Link Quality",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryLife",
+            "label": "Battery Life",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryText",
+            "label": "Battery",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.encryption",
+            "label": "Encryption",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.statusLed",
+            "label": "Channel LED",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txRfPower",
+            "label": "Transmitter RF Power",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txGain",
+            "label": "Transmitter Gain",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.band",
+            "label": "Band",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.diversity",
+            "label": "Diversity",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/dr3220lk",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "dr3220lk",
+        "name": "ATW-DR3220LK",
+        "displayName": "ATW-DR3220LK"
+      },
+      "family": {
+        "id": "d50",
+        "name": "D50 Series"
+      },
+      "capabilities": {
+        "meters": true,
+        "name": true,
+        "frequency": true,
+        "battery": true,
+        "identify": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 2
+      },
+      "channelName": {
+        "maxLength": 8
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBar",
+            "metric": "RF_LEVEL",
+            "label": "RF A",
+            "scale": {
+              "min": 0,
+              "max": 7,
+              "steps": 7
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBarB",
+            "metric": "RF_LEVEL",
+            "label": "RF B",
+            "scale": {
+              "min": 0,
+              "max": 7,
+              "steps": 7
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.qualityBar",
+            "metric": "QUALITY",
+            "label": "Q",
+            "scale": {
+              "min": 0,
+              "max": 5,
+              "steps": 5
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.muteLamp",
+            "on": 1,
+            "label": "Mute",
+            "tone": "destructive",
+            "region": "primary"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txModelCell",
+            "label": "Transmitter",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryLifeCell",
+            "label": "Battery Life (h:mm)",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.groupChannel",
+            "label": "Group / Channel",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "Transmitter",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.qualityText",
+            "label": "Link Quality",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryLife",
+            "label": "Battery Life",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryText",
+            "label": "Battery",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.encryption",
+            "label": "Encryption",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.statusLed",
+            "label": "Channel LED",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txRfPower",
+            "label": "Transmitter RF Power",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txGain",
+            "label": "Transmitter Gain",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.band",
+            "label": "Band",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.diversity",
+            "label": "Diversity",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/chg6",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "chg6",
+        "name": "ATW-CHG6",
+        "displayName": "ATW-CHG6"
+      },
+      "family": {
+        "id": "d50",
+        "name": "D50 Series"
+      },
+      "capabilities": {
+        "name": true,
+        "identify": true,
+        "deviceProperties": true
+      },
+      "traits": {
+        "isCharger": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "slotCount": 8
+      },
+      "layout": {
+        "channel": [
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "unknown"
+            }
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.chainedUnits",
+            "label": "Chained Units",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/chg7",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "chg7",
+        "name": "ATW-CHG7",
+        "displayName": "ATW-CHG7"
+      },
+      "family": {
+        "id": "d50",
+        "name": "D50 Series"
+      },
+      "capabilities": {
+        "name": true,
+        "identify": true,
+        "deviceProperties": true
+      },
+      "traits": {
+        "isCharger": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "slotCount": 8
+      },
+      "layout": {
+        "channel": [
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "unknown"
+            }
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.chainedUnits",
+            "label": "Chained Units",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/r1440",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "r1440",
+        "name": "ATW-R1440",
+        "displayName": "ATW-R1440"
+      },
+      "family": {
+        "id": "system-20-pro",
+        "name": "System 20 PRO"
+      },
+      "capabilities": {
+        "meters": true,
+        "identify": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 4
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBar",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 7,
+              "steps": 7
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 7,
+              "steps": 7
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.muteLamp",
+            "on": 1,
+            "label": "Mute",
+            "tone": "destructive",
+            "region": "primary"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txModelCell",
+            "label": "Transmitter",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txIdCell",
+            "label": "Transmitter ID",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.volume",
+            "label": "Volume",
+            "format": "number",
+            "unit": "dB"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.hpf",
+            "label": "High-Pass Filter",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "Transmitter",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryText",
+            "label": "Battery",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "battery",
+            "bind": "x.audio-technica.batteryGauge"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txMuteMode",
+            "label": "Mute Switch",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txGain",
+            "label": "Transmitter Gain",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.outputType",
+            "label": "Output Level",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.rfMode",
+            "label": "RF Mode",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.system20Id",
+            "label": "System 20 ID",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.receiverUnit",
+            "label": "Receiver Unit",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/r4180",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "r4180",
+        "name": "ESW-R4180",
+        "displayName": "ESW-R4180"
+      },
+      "family": {
+        "id": "esw",
+        "name": "Engineered Sound Wireless"
+      },
+      "capabilities": {
+        "meters": true,
+        "name": true,
+        "battery": true,
+        "identify": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 8
+      },
+      "channelName": {
+        "maxLength": 16
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBar",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 13,
+              "steps": 13
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 16,
+              "steps": 16
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.muteLamp",
+            "on": 1,
+            "label": "Mute",
+            "tone": "destructive",
+            "region": "primary"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txModelCell",
+            "label": "Transmitter",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryLifeCell",
+            "label": "Battery Life (h:mm)",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.volume",
+            "label": "Volume",
+            "format": "number",
+            "unit": "dB"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.hpf",
+            "label": "High-Pass Filter",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "Transmitter",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryText",
+            "label": "Battery",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "battery",
+            "bind": "battery"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txGain",
+            "label": "Transmitter Gain",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txMuteMode",
+            "label": "Mute Mode",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.inMix",
+            "label": "In Mix",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.rfMode",
+            "label": "RF Mode",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.unitRfPower",
+            "label": "RF Power",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.dectId",
+            "label": "DECT ID",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/r4180dan",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "r4180dan",
+        "name": "ESW-R4180DAN",
+        "displayName": "ESW-R4180DAN"
+      },
+      "family": {
+        "id": "esw",
+        "name": "Engineered Sound Wireless"
+      },
+      "capabilities": {
+        "meters": true,
+        "name": true,
+        "battery": true,
+        "identify": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 8
+      },
+      "channelName": {
+        "maxLength": 16
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.rfBar",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 13,
+              "steps": 13
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.audio-technica.afBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 16,
+              "steps": 16
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.muteLamp",
+            "on": 1,
+            "label": "Mute",
+            "tone": "destructive",
+            "region": "primary"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txModelCell",
+            "label": "Transmitter",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryLifeCell",
+            "label": "Battery Life (h:mm)",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.volume",
+            "label": "Volume",
+            "format": "number",
+            "unit": "dB"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.hpf",
+            "label": "High-Pass Filter",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txSummary",
+            "label": "Transmitter",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.batteryText",
+            "label": "Battery",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "battery",
+            "bind": "battery"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txGain",
+            "label": "Transmitter Gain",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.txMuteMode",
+            "label": "Mute Mode",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.inMix",
+            "label": "In Mix",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.rfMode",
+            "label": "RF Mode",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.unitRfPower",
+            "label": "RF Power",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.dectId",
+            "label": "DECT ID",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/chg4",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "chg4",
+        "name": "ESW-CHG4",
+        "displayName": "ESW-CHG4"
+      },
+      "family": {
+        "id": "esw",
+        "name": "Engineered Sound Wireless"
+      },
+      "capabilities": {
+        "name": true,
+        "identify": true,
+        "deviceProperties": true
+      },
+      "traits": {
+        "isCharger": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "slotCount": 8
+      },
+      "layout": {
+        "channel": [
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "unknown"
+            }
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.chargerBodies",
+            "label": "Chargers",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.linkButton",
+            "label": "Link Button",
+            "format": "text"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:audio-technica/chg5",
+      "manufacturer": {
+        "id": "audio-technica",
+        "name": "Audio-Technica"
+      },
+      "model": {
+        "id": "chg5",
+        "name": "ESW-CHG5",
+        "displayName": "ESW-CHG5"
+      },
+      "family": {
+        "id": "esw",
+        "name": "Engineered Sound Wireless"
+      },
+      "capabilities": {
+        "name": true,
+        "identify": true,
+        "deviceProperties": true
+      },
+      "traits": {
+        "isCharger": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "slotCount": 8
+      },
+      "layout": {
+        "channel": [
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay1.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay1.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay1.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay2.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay2.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay2.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay3.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay3.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay3.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay4.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay4.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay4.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay5.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay5.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay5.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay6.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay6.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay6.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay7.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay7.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay7.dot",
+              "equals": "unknown"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "low",
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "low"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "destructive",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "half"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.blink",
+            "on": true,
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "nearly"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "full",
+            "tone": "success",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "full"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "fault",
+            "tone": "warning",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "fault"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.audio-technica.rows.bay8.dot",
+            "on": "never",
+            "labelFrom": {
+              "bind": "x.audio-technica.rows.bay8.text"
+            },
+            "visibleWhen": {
+              "bind": "x.audio-technica.rows.bay8.dot",
+              "equals": "unknown"
+            }
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.audio-technica.model",
+            "label": "Model",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.ipAddress",
+            "label": "IP Address",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.firmware",
+            "label": "Firmware",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.chargerBodies",
+            "label": "Chargers",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.audio-technica.linkButton",
+            "label": "Link Button",
+            "format": "text"
+          }
+        ]
+      }
+    }
+  ],
+  "deviceConfigFields": [
+    {
+      "id": "host",
+      "type": "textinput",
+      "label": "IP Address",
+      "required": true,
+      "manualOnly": true,
+      "help": "The unit's IPv4 address. Only needed when adding one by hand; found units supply their own."
+    }
+  ],
+  "pluginConfigFields": [
+    {
+      "id": "discover",
+      "type": "checkbox",
+      "label": "Find Devices Automatically",
+      "default": true,
+      "help": "Searches the network for Audio-Technica units each time the device picker is open."
+    },
+    {
+      "id": "simulate",
+      "type": "checkbox",
+      "label": "Simulate Devices",
+      "default": false,
+      "help": "Adds one simulated unit of every model to the device picker, for trying the plugin with no hardware."
+    }
+  ],
+  "stateKeys": [
+    "deviceName",
+    "connection",
+    "deviceProperties",
+    "channelName",
+    "frequency",
+    "meters",
+    "battery",
+    "channelStatus",
+    {
+      "key": "x.audio-technica.afBar",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.afBarLeft",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.afBarRight",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.afMeter",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.afMeterPoint",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.analogLevel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.antenna",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.antennaA",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.antennaB",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.antennaPower",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.applyNetwork",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.autoLock",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.backupFor",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.backupForCell",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.backupFrequency",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.backupFrequencyOn",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.backupStateCell",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.band",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.bandRange",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.batteryGauge",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.batteryLife",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.batteryLifeCell",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.batteryText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.batteryTime",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.bays",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.blink",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.brightness",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.chainedUnits",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.channelAfMeter",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.channelMute",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.channelNumber",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.channelRfMode",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.channelRole",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.chargerBodies",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.chargerLeds",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.chargerPorts",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.chargerSound",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.chargingLamp",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.compAttack",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.compEnable",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.compGain",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.compPreset",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.compRatio",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.compRelease",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.compThreshold",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.danteDeviceName",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteFirmware",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteGateway",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteHardware",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteInstalled",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteIpAddress",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteLabel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.danteMacAddress",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteModel",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteName",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteOutput",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.danteSubnetMask",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.dectId",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.dectMode",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.deviceId",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.dial",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.digitalLevel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.displayBrightness",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.diversity",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.dspVersion",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.encryption",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq1Freq",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq1Gain",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq1On",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq1Q",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq1Type",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq2Freq",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq2Gain",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq2On",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq2Q",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq3Freq",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq3Gain",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq3On",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq3Q",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq4Freq",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq4Gain",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq4On",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq4Q",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eq4Type",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eqEnable",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.eqPreset",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.firmware",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.fpgaVersion",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.freqAccess",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.gateway",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.group",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.groupChannel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.groupChannelCell",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.hpf",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.hpfLamp",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.identify",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.inMix",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.interferenceLamp",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.ipAddress",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.ipMode",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.ledColor",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.ledOff",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.legend",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.levelNotification",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.limiter",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.linkButton",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.linkedReceiverId",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.locationName",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.lockLamp",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.macAddress",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.mcuVersion",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.mixAfBar",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.mixLevel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.mixOut",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.mixOutput",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.mixOutputType",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.modCode",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.model",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.multiTx",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.muted",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.muteLamp",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.networkPending",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.notification",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.notificationGroup",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.outputCell",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.outputLevel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.outputMix",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.outputType",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.panelLock",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.powerStatus",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.qualityBar",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.qualityText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.receiverUnit",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.remoteMute",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.rfBar",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.rfBarA",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.rfBarB",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.rfMode",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.rfModeText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.rfOffLamp",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.rfOutput",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.rfPower",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.rfPowerText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.rows",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.sensitivity",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.serialNumber",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.sidetrack",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.squelch",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.squelchCell",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.statusLed",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.subnetMask",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.syncAll",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncAudioMode",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncAutoLock",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncBalance",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncBattery",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncFrequency",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncGain",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncHighEq",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncHighEqLevel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncLimiter",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncLowEq",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncLowEqLevel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncName",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.syncRfMode",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.system20Id",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.txBattery",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txBatteryType",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txDectId",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txDeviceId",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txExternalMic",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txFirmware",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txGain",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txGainCell",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txGainText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txHpf",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txIdCell",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txIdentify",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txInput",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txIntGain",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txLed",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txLedColor",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txLink",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txLocation",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txLock",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txModel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txModelCell",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txMuted",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txMuteDefault",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txMuteMode",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txMuteSwitch",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txName",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txPaired",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txPolar",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txPowerText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txRfPower",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txSummary",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.txTimeout",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.unitRfPower",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.userAccess",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.audio-technica.volume",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.audio-technica.xlrOutput",
+      "scope": "device",
+      "op": "replace"
+    }
+  ]
+}
