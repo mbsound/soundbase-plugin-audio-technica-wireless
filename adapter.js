@@ -192,7 +192,9 @@ export function reportCharger(onState, status, settings, family) {
   // a charger's one card is channel 0 to the host; channel 1 carries the same for anything that counts from one
   const rows = bayRows(family, status);
   onState(ROWS_KEY, { channels: { 0: rows, 1: rows } });
-  onState('channelName', { channels: { 0: status.device?.model ?? '', 1: status.device?.model ?? '' } });
+  // the card's header holds about six characters: the model without its series prefix ("CHG6")
+  const header = String(status.device?.model ?? '').replace(/^(ATW|ESW)-/, '');
+  onState('channelName', { channels: { 0: header, 1: header } });
   if (settings) reportSettings(onState, settings, status);
 }
 

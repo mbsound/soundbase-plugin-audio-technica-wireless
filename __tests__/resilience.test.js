@@ -232,6 +232,18 @@ test('a unit added by hand at a simulator\'s address is that simulator, and keep
   await discoverDevices({ simulate: true, discover: false }); // as the tests after this one expect
 });
 
+test('a charger card is headed by its model without the series prefix', async () => {
+  for (const [modelId, header] of [['chg6', 'CHG6'], ['chg7', 'CHG7'], ['chg4', 'CHG4'], ['chg5', 'CHG5']]) {
+    const { adapter, state } = open(modelId);
+    try {
+      await adapter.open();
+      assert.equal(state.get('channelName').channels[0], header);
+    } finally {
+      await adapter.close();
+    }
+  }
+});
+
 test('a device removed while it is connecting leaves no session behind', async () => {
   const { adapter } = open('r1440');
   const opening = adapter.open();

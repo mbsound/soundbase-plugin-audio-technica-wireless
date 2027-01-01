@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "audio-technica",
   "name": "Audio-Technica Wireless",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "repository": "https://github.com/mbsound/soundbase-plugin-audio-technica-wireless",
   "platforms": [
