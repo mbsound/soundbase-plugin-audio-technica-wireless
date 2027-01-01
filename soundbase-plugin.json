@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "audio-technica",
   "name": "Audio-Technica Wireless",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "repository": "https://github.com/mbsound/soundbase-plugin-audio-technica-wireless",
   "platforms": [
@@ -39,7 +39,11 @@
       "deviceTypeId": "plugin:audio-technica/r5220",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "r5220",
@@ -346,7 +350,11 @@
       "deviceTypeId": "plugin:audio-technica/r3210n",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "r3210n",
@@ -653,7 +661,11 @@
       "deviceTypeId": "plugin:audio-technica/dr3120",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "dr3120",
@@ -960,7 +972,11 @@
       "deviceTypeId": "plugin:audio-technica/t3205",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "t3205",
@@ -1102,7 +1118,11 @@
       "deviceTypeId": "plugin:audio-technica/dr3240dan",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "dr3240dan",
@@ -1306,7 +1326,11 @@
       "deviceTypeId": "plugin:audio-technica/dr3240lk",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "dr3240lk",
@@ -1510,7 +1534,11 @@
       "deviceTypeId": "plugin:audio-technica/dr3220lk",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "dr3220lk",
@@ -1714,7 +1742,11 @@
       "deviceTypeId": "plugin:audio-technica/chg6",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "chg6",
@@ -2489,7 +2521,11 @@
       "deviceTypeId": "plugin:audio-technica/chg7",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "chg7",
@@ -3264,7 +3300,11 @@
       "deviceTypeId": "plugin:audio-technica/r1440",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "r1440",
@@ -3432,7 +3472,11 @@
       "deviceTypeId": "plugin:audio-technica/r4180",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "r4180",
@@ -3605,7 +3649,11 @@
       "deviceTypeId": "plugin:audio-technica/r4180dan",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "r4180dan",
@@ -3778,7 +3826,11 @@
       "deviceTypeId": "plugin:audio-technica/chg4",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "chg4",
@@ -4559,7 +4611,11 @@
       "deviceTypeId": "plugin:audio-technica/chg5",
       "manufacturer": {
         "id": "audio-technica",
-        "name": "Audio-Technica"
+        "name": "Audio-Technica",
+        "logo": {
+          "light": "logos/audio-technica-light.svg",
+          "dark": "logos/audio-technica-dark.svg"
+        }
       },
       "model": {
         "id": "chg5",
